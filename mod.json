@@ -7,13 +7,28 @@
 		"ios": "2.2081"
 	},
 	"id": "zilko.ship_fire_color",
-	"name": "Ship Fire Color",
-	"version": "v1.0.0",
+	"name": "Pro Ship Fire",
+	"version": "v1.0.1",
 	"developer": "Zilko",
-	"description": "",
-	"resources": {
-		"sprites": [
-			"resources/*.png"
-		]
+	"description": "it allows u to pro ur ship fire",
+	"early-load": true,
+	"links": {
+		"source": "https://github.com/Zilko/ship-fire-color",
+		"community": "https://discord.gg/w6yvdzVzBd"
+	},
+	"tags": [
+		"gameplay", "offline", "enhancement", "customization"
+	],
+	"settings": {
+		"disable": {
+			"name": "Disable",
+			"type": "bool",
+			"default": false
+		},
+		"unlock-all": {
+			"name": "Unlock Ship Fires",
+			"type": "bool",
+			"default": false
+		}
 	}
 }

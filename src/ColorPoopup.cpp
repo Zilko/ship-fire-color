@@ -43,34 +43,6 @@ bool ColorPoopup::init(const ccColor3B& color) {
 
     container->updateLayout();
 
-    auto paste = Button::createWithSprite("paste.png"_spr, [this](Button*) {
-        if (s_hasCopiedColor) {
-            m_picker->setColorValue(s_copiedColor);
-        }
-    });
-    paste->setPosition({223, 37});
-    paste->setScale(0.5f);
-    paste->setScaleMultiplier(1.1f);
-    paste->setOpacity(s_hasCopiedColor ? 140 : 55);
-    paste->setEnabled(s_hasCopiedColor);
-
-    m_mainLayer->addChild(paste);
-
-    auto copy = Button::createWithSprite("copy.png"_spr, [this, paste](Button*) {
-        s_hasCopiedColor = true;
-
-        paste->setOpacity(140);
-        paste->setEnabled(true);
-
-        s_copiedColor = m_picker->getColorValue();
-    });
-    copy->setPosition({223, 19});
-    copy->setScale(0.5f);
-    copy->setScaleMultiplier(1.1f);
-    copy->setOpacity(140);
-
-    m_mainLayer->addChild(copy);
-
     m_picker = CCControlColourPicker::create();
     m_picker->setScale(0.675f);
     m_picker->ignoreAnchorPointForPosition(false);

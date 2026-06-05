@@ -4,17 +4,30 @@
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/LevelEditorLayer.hpp>
 #include <Geode/modify/GJGarageLayer.hpp>
+#include <Geode/modify/GameManager.hpp>
 
 #include <Geode/ui/Button.hpp>
 
 $on_mod(Loaded) {
 
     if (!Mod::get()->setSavedValue("firt", true)) {
+        
         // Mod::get()->setSavedValue("blending", true);
-        Mod::get()->setSavedValue("luma", 0.4f);
+
+        Mod::get()->setSavedValue("luma", 0.6f);
         Mod::get()->setSavedValue("color", ccColor3B{255, 255, 255});
     }
 
+};
+
+class $modify(GameManager) {
+    bool isIconUnlocked(int id, IconType type) {
+        if (!GameManager::isIconUnlocked(id, type)) {
+            return type == IconType::ShipFire && Mod::get()->getSettingValue<bool>("unlock-all");
+        }
+
+        return true;
+    }
 };
 
 class $modify(GJGarageLayer) {

@@ -1,6 +1,8 @@
 #include "ColorPopup.hpp"
 #include "ColorPoopup.hpp"
 
+#include <Geode/ui/GeodeUI.hpp>
+
 ColorPopup* ColorPopup::create() {
     auto ret = new ColorPopup();
 
@@ -21,6 +23,14 @@ bool ColorPopup::init() {
     }
 
     Popup::init(190, 257);
+
+    auto seting = Button::createWithSpriteFrameName("GJ_optionsBtn_001.png", [](Button*) {
+        geode::openSettingsPopup(Mod::get(), false);
+    });
+    seting->setScale(0.725f);
+    seting->setPosition(m_size - CCPoint{2, 2});
+
+    m_mainLayer->addChild(seting);
     
     this->setTitle("Ship Fire Color");
 
@@ -35,10 +45,25 @@ bool ColorPopup::init() {
     auto spr = CCSprite::create(fmt::format("shipfire0{}_001.png", fire).c_str());
     spr->setRotation(90);
     spr->setFlipY(true);
-    spr->setScale(1.6f);
     spr->setPosition({m_size.width / 2.f, 200});
 
     m_mainLayer->addChild(spr);
+
+    float mult = 1.f;
+
+    switch (GameManager::get()->m_texQuality) {
+        case 1: mult = 0.25f; break;
+        case 2: mult = 0.5f; break;
+    };
+
+    #ifdef GEODE_IS_MOBILE
+
+    if (!Loader::get()->isModLoaded("weebify.high-graphics-android"))
+        mult = 0.5f;
+
+    #endif
+
+    spr->setScale(1.6f * mult);
 
     auto cache = CCTextureCache::sharedTextureCache();
     auto i = 1;

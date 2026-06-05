@@ -67,7 +67,7 @@ static void applyBlend(CCSprite* node) {
 }
 
 static void applyBlend(CCMotionStreak* node) {
-    if (Mod::get()->getSavedValue<bool>("blending")) {
+    if (Mod::get()->getSavedValue<bool>("blending") || (Mod::get()->getSettingValue<bool>("disable") && (PlayLayer::get() || LevelEditorLayer::get()))) {
         node->setBlendFunc({GL_SRC_ALPHA, GL_ONE});
     } else {
         node->setBlendFunc({GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA});
@@ -77,7 +77,10 @@ static void applyBlend(CCMotionStreak* node) {
 static void applyShader(CCNode* node) {
     auto cache = CCShaderCache::sharedShaderCache();
 
-    if (Mod::get()->getSavedValue<bool>("override-color") || Mod::get()->getSavedValue<bool>("solid")) {
+    if (
+        !(Mod::get()->getSettingValue<bool>("disable") && (PlayLayer::get() || LevelEditorLayer::get()))
+        && (Mod::get()->getSavedValue<bool>("override-color") || Mod::get()->getSavedValue<bool>("solid"))
+    ) {
         auto shader = cache->programForKey("color-shader"_spr);
 
         if (!shader) {
