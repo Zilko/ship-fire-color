@@ -19,8 +19,32 @@ $on_mod(Loaded) {
 
 class $modify(GJGarageLayer) {
 
-    void setupSpecialPage() {
-        GJGarageLayer::setupSpecialPage();
+    struct Fields {
+        Button* button = nullptr;
+    };
+
+    void updateButton() {
+        auto f = m_fields.self();
+        
+        if (f->button) {
+            auto fire = GameManager::get()->getPlayerShipFire();
+            auto enabled = fire > 1 && fire < 7;
+
+            f->button->setOpacity(enabled ? 255 : 120);
+            f->button->setEnabled(enabled);
+        }
+    }
+
+    $override
+    void setupPage(int p0, IconType p1) {
+        GJGarageLayer::setupPage(p0, p1);
+
+        auto f = m_fields.self();
+
+        if (p1 != IconType::Special) {
+            f->button = nullptr;
+            return;
+        }
 
         if (m_iconSelection) {
             auto btn = Button::createWithSpriteFrameName("GJ_paintBtn_001.png", [](Button*) {
@@ -34,7 +58,16 @@ class $modify(GJGarageLayer) {
             btn->setID("color-button"_spr);
 
             m_iconSelection->addChild(btn);
+
+            f->button = btn;
+            
+            this->updateButton();
         }
+    }
+
+    void onSelect(CCObject* p0) {
+        GJGarageLayer::onSelect(p0);
+        this->updateButton();
     }
 
 };
@@ -59,6 +92,7 @@ class $modify(ProPlayLayer, PlayLayer) {
         }
     }
 
+    $override
     void setupHasCompleted() {
         PlayLayer::setupHasCompleted();
         this->fapPlayers();
@@ -86,6 +120,7 @@ class $modify(ProLevelEditorLayer, LevelEditorLayer) {
         }
     }
 
+    $override
     bool init(GJGameLevel* p0, bool p1) {
         if (!LevelEditorLayer::init(p0, p1)) {
             return false;
