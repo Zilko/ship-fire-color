@@ -8,7 +8,7 @@
 	},
 	"id": "zilko.ship_fire_color",
 	"name": "Pro Ship Fire",
-	"version": "v1.0.1",
+	"version": "v1.0.2",
 	"developer": "Zilko",
 	"description": "it allows u to pro ur ship fire",
 	"early-load": true,

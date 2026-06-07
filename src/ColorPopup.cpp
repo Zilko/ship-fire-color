@@ -32,7 +32,7 @@ bool ColorPopup::init() {
 
     m_mainLayer->addChild(seting);
     
-    this->setTitle("Ship Fire Color");
+    this->setTitle("Pro Ship Fire");
 
     auto bg = NineSlice::create("square02b_001.png");
     bg->setColor({0, 0, 0});

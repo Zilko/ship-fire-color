@@ -21,6 +21,8 @@ $on_mod(Loaded) {
 };
 
 class $modify(GameManager) {
+
+    $override
     bool isIconUnlocked(int id, IconType type) {
         if (!GameManager::isIconUnlocked(id, type)) {
             return type == IconType::ShipFire && Mod::get()->getSettingValue<bool>("unlock-all");
@@ -28,6 +30,7 @@ class $modify(GameManager) {
 
         return true;
     }
+
 };
 
 class $modify(GJGarageLayer) {
@@ -67,7 +70,7 @@ class $modify(GJGarageLayer) {
             });
             btn->setScaleMultiplier(1.07f);
             btn->setScale(0.6f);
-            btn->setPosition({298, 95});
+            btn->setPosition(CCDirector::get()->getWinSize() / 2.f + CCPoint{15.f, -65});
             btn->setID("color-button"_spr);
 
             m_iconSelection->addChild(btn);
